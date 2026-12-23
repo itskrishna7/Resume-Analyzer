@@ -188,3 +188,200 @@ def test_resume_comparison_accepts_two_uploaded_versions():
     )
     assert response.status_code == 200
     assert "Docker" in response.json()["added_skills"]
+
+
+THIRD_SEM_STUDENT_RESUME = """Aarav Sharma
+aarav.sharma@example.com
+Summary
+3rd-semester B.Tech Computer Science student (Expected 2028) passionate about backend systems and software testing.
+Education
+B.Tech in Computer Science, ABC Institute of Technology (2024 - 2028, CGPA 8.7)
+Skills
+C, C++, Python, Flask, SQLAlchemy, MySQL, MongoDB, Supabase, Git, Testing
+Projects
+Built a campus API service using Flask, SQLAlchemy, and MySQL with 12 REST endpoints and unit testing.
+Developed a study tracker web app backed by MongoDB and Supabase deployed for 80 students.
+"""
+
+
+def test_readiness_priorities_are_always_strings_without_target_role():
+    response = client.post(
+        "/api/intelligence",
+        json={"resume_text": THIRD_SEM_STUDENT_RESUME},
+    )
+    assert response.status_code == 200
+    priorities = response.json()["readiness"]["priorities"]
+    assert priorities
+    assert all(isinstance(item, str) for item in priorities)
+    assert all("[object Object]" not in item for item in priorities)
+    assert any("Contact information" in item and "+3 pts" in item for item in priorities)
+
+
+def test_third_semester_student_resume_auto_student_mode_and_skills():
+    response = client.post(
+        "/api/intelligence",
+        json={"resume_text": THIRD_SEM_STUDENT_RESUME},
+    )
+    assert response.status_code == 200
+    body = response.json()
+
+    # Skill detection & Career DNA programming languages
+    technical = set(body["analysis"]["skills"]["technical"])
+    assert {
+        "C",
+        "C++",
+        "Python",
+        "Flask",
+        "SQLAlchemy",
+        "MySQL",
+        "MongoDB",
+        "Supabase",
+        "Git",
+        "QA/Testing",
+    } <= technical
+    prog_indicator = next(
+        item
+        for item in body["career_dna"]["indicators"]
+        if item["name"] == "Programming indicators"
+    )
+    assert "C" in prog_indicator["evidence"]
+    assert "C++" in prog_indicator["evidence"]
+
+    # Auto student mode & ATS weights summing to 100
+    ats = body["ats"]
+    assert ats["student_mode"] is True
+    assert ats["student_mode_source"] == "auto"
+    categories = {item["name"]: item for item in ats["categories"]}
+    assert sum(item["max_score"] for item in ats["categories"]) == 100
+    assert ats["score"] == sum(item["score"] for item in ats["categories"])
+    assert "Project descriptions" in categories
+    assert "Experience descriptions" not in categories
+    assert categories["Project descriptions"]["max_score"] == 15
+    assert categories["Project descriptions"]["score"] == 15
+    assert categories["Section completeness"]["score"] == 18
+    assert categories["Section completeness"]["max_score"] == 18
+    assert categories["Structure"]["score"] == 12
+    assert categories["Structure"]["max_score"] == 12
+    assert categories["Formatting signals"]["score"] == 10
+    assert categories["Formatting signals"]["max_score"] == 10
+    assert categories["Contact information"]["score"] == 3
+    assert categories["Contact information"]["max_score"] == 6
+    assert "phone number missing" in categories["Contact information"]["detail"].lower()
+
+    # Condition-driven feedback: only actual missing points, no static formatting boilerplate
+    improvements = body["analysis"]["resume_improvements"]
+    assert any(item["section"] == "Contact information" for item in improvements)
+    assert all(item["section"] != "Formatting signals" for item in improvements)
+    assert all(
+        "avoid tables, icons, and text embedded in images" not in item["suggestion"].lower()
+        for item in improvements
+    )
+
+
+def test_student_mode_manual_toggle_json_and_file():
+    # Experienced resume (has Experience section) does not auto-trigger student mode
+    auto_exp = client.post("/api/intelligence", json={"resume_text": RESUME_V2}).json()
+    assert auto_exp["ats"]["student_mode"] is False
+    assert auto_exp["ats"]["student_mode_source"] == "off"
+    assert any(c["name"] == "Experience descriptions" for c in auto_exp["ats"]["categories"])
+
+    # Manual override to student mode on experienced resume
+    forced_student = client.post(
+        "/api/intelligence",
+        json={"resume_text": RESUME_V2, "student_mode": True},
+    ).json()
+    assert forced_student["ats"]["student_mode"] is True
+    assert forced_student["ats"]["student_mode_source"] == "manual"
+    assert sum(c["max_score"] for c in forced_student["ats"]["categories"]) == 100
+    assert any(c["name"] == "Project descriptions" for c in forced_student["ats"]["categories"])
+
+    # Manual override to experienced mode on student resume
+    forced_exp = client.post(
+        "/api/intelligence",
+        json={"resume_text": THIRD_SEM_STUDENT_RESUME, "student_mode": False},
+    ).json()
+    assert forced_exp["ats"]["student_mode"] is False
+    assert forced_exp["ats"]["student_mode_source"] == "off"
+    exp_cat = next(
+        c for c in forced_exp["ats"]["categories"] if c["name"] == "Experience descriptions"
+    )
+    assert exp_cat["score"] == 0
+    assert exp_cat["max_score"] == 15
+
+    # File upload endpoint supports student_mode Form field
+    file_resp = client.post(
+        "/api/intelligence/file",
+        files={
+            "file": (
+                "student.docx",
+                _docx_resume(THIRD_SEM_STUDENT_RESUME),
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        },
+        data={"student_mode": "false"},
+    )
+    assert file_resp.status_code == 200
+    assert file_resp.json()["ats"]["student_mode"] is False
+    assert file_resp.json()["ats"]["student_mode_source"] == "off"
+
+
+def test_dynamic_job_description_in_intelligence_and_job_match():
+    custom_jd = """We are hiring a Backend & QA Engineer experienced with Python, Flask,
+SQLAlchemy, Docker, Pytest, REST APIs, and PostgreSQL to build and test reliable APIs."""
+
+    intel_resp = client.post(
+        "/api/intelligence",
+        json={
+            "resume_text": THIRD_SEM_STUDENT_RESUME,
+            "job_description": custom_jd,
+        },
+    )
+    assert intel_resp.status_code == 200
+    intel = intel_resp.json()
+    compat = next(
+        c for c in intel["readiness"]["categories"] if c["name"] == "Target-role compatibility"
+    )
+    assert compat["score"] is not None
+    assert compat["score"] > 0
+    missing_names = {item["skill"] for item in intel["analysis"]["missing_skills"]}
+    assert {"Docker", "Pytest", "PostgreSQL"} <= missing_names
+    assert intel["roadmap"]["target_role"] == "Custom Job Description"
+
+    match_resp = client.post(
+        "/api/job-match",
+        json={
+            "resume_text": THIRD_SEM_STUDENT_RESUME,
+            "job_description": custom_jd,
+        },
+    )
+    assert match_resp.status_code == 200
+    match = match_resp.json()
+    assert match["target_role_compatibility"] == match["score"]
+    assert {"Python", "Flask", "SQLAlchemy"} <= set(match["matched_skills"])
+    assert {"Docker", "Pytest", "PostgreSQL"} <= set(match["missing_skills"])
+    assert match["skill_gaps"]
+    assert {item["skill"] for item in match["skill_gaps"]} == set(match["missing_skills"])
+    assert all(
+        {"skill", "priority", "reason"} <= set(item.keys()) for item in match["skill_gaps"]
+    )
+
+
+def test_expanded_roles_in_intelligence():
+    for role in (
+        "QA / Test Engineer",
+        "Backend Engineer",
+        "Systems / Embedded Engineer",
+        "Network Engineer",
+    ):
+        resp = client.post(
+            "/api/intelligence",
+            json={"resume_text": THIRD_SEM_STUDENT_RESUME, "target_role": role},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        compat = next(
+            c for c in body["readiness"]["categories"] if c["name"] == "Target-role compatibility"
+        )
+        assert compat["score"] is not None
+        assert body["roadmap"]["target_role"] == role
+

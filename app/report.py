@@ -78,13 +78,16 @@ def build_analysis_report(analysis: AnalysisResult) -> bytes:
             )
         )
     story.append(Paragraph("Resume improvements", heading_style))
-    for item in analysis.resume_improvements:
-        story.append(
-            Paragraph(
-                f"<b>{item.section}</b><br/>{item.issue}<br/>{item.suggestion}",
-                body_style,
+    if analysis.resume_improvements:
+        for item in analysis.resume_improvements:
+            story.append(
+                Paragraph(
+                    f"<b>{item.section}</b><br/>{item.issue}<br/>{item.suggestion}",
+                    body_style,
+                )
             )
-        )
+    else:
+        story.append(Paragraph("No failed checks detected.", body_style))
     story.append(Spacer(1, 12))
     story.append(Paragraph(analysis.disclaimer, styles["Italic"]))
     document.build(story)

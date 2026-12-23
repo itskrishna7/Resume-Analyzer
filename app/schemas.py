@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field, field_validator
 class AnalysisRequest(BaseModel):
     resume_text: str = Field(..., min_length=50, max_length=50_000)
     target_role: str | None = Field(default=None, max_length=100)
+    student_mode: bool | None = None
+    job_description: str | None = Field(default=None, max_length=20_000)
 
 
 class JobMatchRequest(BaseModel):

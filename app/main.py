@@ -36,32 +36,69 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+def _parse_optional_bool(value: str | None) -> bool | None:
+    if value is None:
+        return None
+    normalized = value.strip().lower()
+    if normalized == "":
+        return None
+    if normalized in {"true", "1", "yes", "on"}:
+        return True
+    if normalized in {"false", "0", "no", "off"}:
+        return False
+    raise HTTPException(status_code=422, detail="student_mode must be a boolean value.")
+
+
 @app.post("/api/analyze/text", response_model=AnalysisResult)
 def analyze_text(request: AnalysisRequest) -> AnalysisResult:
-    return analyze_with_ai(request.resume_text, request.target_role)
+    return analyze_with_ai(
+        request.resume_text,
+        request.target_role,
+        job_description=request.job_description,
+        student_mode=request.student_mode,
+    )
 
 
 @app.post("/api/analyze/file", response_model=AnalysisResult)
 async def analyze_file(
     file: UploadFile = File(...),
     target_role: str | None = Form(default=None),
+    student_mode: str | None = Form(default=None),
+    job_description: str | None = Form(default=None, max_length=20_000),
 ) -> AnalysisResult:
     text = await extract_resume_text(file)
-    return analyze_with_ai(text, target_role)
+    return analyze_with_ai(
+        text,
+        target_role,
+        job_description=job_description,
+        student_mode=_parse_optional_bool(student_mode),
+    )
 
 
 @app.post("/api/intelligence")
 def career_intelligence(request: AnalysisRequest) -> dict:
-    return build_intelligence(request.resume_text, request.target_role)
+    return build_intelligence(
+        request.resume_text,
+        request.target_role,
+        student_mode=request.student_mode,
+        job_description=request.job_description,
+    )
 
 
 @app.post("/api/intelligence/file")
 async def career_intelligence_file(
     file: UploadFile = File(...),
     target_role: str | None = Form(default=None, max_length=100),
+    student_mode: str | None = Form(default=None),
+    job_description: str | None = Form(default=None, max_length=20_000),
 ) -> dict:
     text = await extract_resume_text(file)
-    return build_intelligence(text, target_role)
+    return build_intelligence(
+        text,
+        target_role,
+        student_mode=_parse_optional_bool(student_mode),
+        job_description=job_description,
+    )
 
 
 @app.post("/api/job-match")
@@ -85,7 +122,12 @@ def bullet_rewrite(request: BulletRewriteRequest) -> dict:
 
 @app.post("/api/interview")
 def interview_questions(request: AnalysisRequest) -> dict:
-    result = build_intelligence(request.resume_text, request.target_role)
+    result = build_intelligence(
+        request.resume_text,
+        request.target_role,
+        student_mode=request.student_mode,
+        job_description=request.job_description,
+    )
     return {
         "questions": result["interview_questions"],
         "mode": result["mode"],

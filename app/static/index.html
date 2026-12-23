@@ -3,129 +3,683 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101225" />
-    <meta name="description" content="Elevix turns resume evidence into practical career insights, job comparisons, and learning plans." />
-    <title>Elevix | Career intelligence</title>
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="Elevix turns resume evidence into structured career analytics, job match telemetry, and focused learning plans." />
+    <title>Elevix — Career Analytics Dashboard</title>
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
     <div class="app-shell">
-      <aside class="sidebar" id="sidebar">
-        <a class="brand" href="#dashboard" aria-label="Elevix home">
-          <span class="brand-mark" aria-hidden="true">✦</span>
-          <span>elev<span class="brand-accent">ix</span></span>
-        </a>
-        <p class="nav-caption">WORKSPACE</p>
-        <nav class="side-nav" aria-label="Main navigation">
-          <a class="nav-link active" href="#dashboard"><span class="nav-icon">⌂</span>Overview</a>
-          <a class="nav-link" href="#resume"><span class="nav-icon">⇧</span>Resume analysis</a>
-          <a class="nav-link" href="#insights"><span class="nav-icon">◈</span>Career insights</a>
-          <a class="nav-link" href="#match"><span class="nav-icon">⌕</span>Job match</a>
-          <a class="nav-link" href="#toolkit"><span class="nav-icon">✳</span>Career toolkit</a>
-          <a class="nav-link" href="#compare"><span class="nav-icon">⇄</span>Compare versions</a>
-        </nav>
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-header">
+          <a class="brand" href="#insights" data-goto-view="insights" aria-label="Elevix home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                <path d="M12 12l8-4.5" />
+                <path d="M12 12v9" />
+                <path d="M12 12L4 7.5" />
+              </svg>
+            </span>
+            <span class="brand-name">elev<span class="brand-accent">ix</span></span>
+            <span class="brand-tag">v2</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-caption">ANALYTICS</p>
+          <nav class="side-nav" aria-label="Primary views">
+            <button class="nav-link active" type="button" data-view="insights" aria-current="page">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                  <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                  <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                </svg>
+              </span>
+              <span class="nav-label">Insights</span>
+              <kbd class="nav-kbd">1</kbd>
+            </button>
+
+            <button class="nav-link" type="button" data-view="match">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.35-4.35" />
+                  <path d="M11 8v6" />
+                  <path d="M8 11h6" />
+                </svg>
+              </span>
+              <span class="nav-label">Job Match</span>
+              <kbd class="nav-kbd">2</kbd>
+            </button>
+
+            <button class="nav-link" type="button" data-view="toolkit">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </span>
+              <span class="nav-label">Career Toolkit</span>
+              <kbd class="nav-kbd">3</kbd>
+            </button>
+
+            <button class="nav-link" type="button" data-view="compare">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5" />
+                  <path d="M4 20L21 3" />
+                  <path d="M21 16v5h-5" />
+                  <path d="M15 15l6 6" />
+                  <path d="M4 4l5 5" />
+                </svg>
+              </span>
+              <span class="nav-label">Compare Diff</span>
+              <kbd class="nav-kbd">4</kbd>
+            </button>
+          </nav>
+        </div>
+
         <div class="sidebar-bottom">
           <div class="privacy-card">
-            <span class="privacy-icon">◉</span>
-            <div><strong>Private by design</strong><p>Resume files are processed for your request, not saved.</p></div>
+            <span class="privacy-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </span>
+            <div>
+              <strong>Stateless &amp; Private</strong>
+              <p>Processed locally in memory. Nothing is persisted.</p>
+            </div>
           </div>
-          <a class="nav-link settings-link" href="#settings"><span class="nav-icon">⚙</span>Preferences</a>
-          <div class="user-chip"><span class="avatar">CL</span><span><strong>Career workspace</strong><small>Local analysis mode</small></span><span class="user-more">···</span></div>
+
+          <button class="nav-link settings-link" type="button" data-view="settings">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </span>
+            <span class="nav-label">Settings</span>
+            <kbd class="nav-kbd">5</kbd>
+          </button>
         </div>
       </aside>
-      <button class="sidebar-scrim" id="sidebar-scrim" aria-label="Close navigation" hidden></button>
 
-      <main class="main-content" id="dashboard">
+      <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+      <div class="workspace-frame">
         <header class="topbar">
-          <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+          <div class="topbar-left">
+            <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div class="breadcrumbs">
+              <span class="crumb-root">Elevix</span>
+              <span class="crumb-slash" aria-hidden="true">/</span>
+              <strong id="current-view-title">Insights</strong>
+            </div>
+          </div>
+
           <div class="top-actions">
-            <span class="mode-indicator"><i></i> Rule-based mode</span>
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span id="theme-icon">☼</span><span id="theme-label">Light mode</span></button>
-            <span class="top-avatar" aria-hidden="true">CL</span>
+            <span class="status-indicator">
+              <span class="status-dot" aria-hidden="true"></span>
+              Rule-based engine
+            </span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+              <span id="theme-icon" class="theme-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              </span>
+              <span id="theme-label">Light</span>
+            </button>
           </div>
         </header>
 
-        <section class="welcome section-anchor">
-          <div>
-            <p class="eyebrow"><span class="spark">✦</span> YOUR CAREER, WITH MORE CLARITY</p>
-            <h1>Make your next move<br /><span class="gradient-text">a little more intentional.</span></h1>
-            <p class="welcome-copy">Turn the experience already on your resume into practical insights, role matches, and a plan you can act on.</p>
-            <div class="welcome-tags"><span>✧ Evidence-led insights</span><span>◉ Resume stays private</span><span>⌁ No account required</span></div>
-          </div>
-          <div class="welcome-orb" aria-hidden="true"><div class="orb-core">✦</div><span class="orb-ring ring-one"></span><span class="orb-ring ring-two"></span><span class="orb-dot dot-one"></span><span class="orb-dot dot-two"></span></div>
-        </section>
+        <main class="main-content" id="main-content">
+          <!-- VIEW 1: INSIGHTS -->
+          <section class="view-pane" data-view="insights" aria-label="Resume Insights">
+            <div id="active-resume-bar" class="active-resume-bar surface-card" hidden>
+              <div class="active-resume-meta">
+                <span class="active-dot" aria-hidden="true"></span>
+                <span id="active-resume-source" class="active-source">Active resume</span>
+                <span class="meta-pill" id="active-resume-role">No target role</span>
+                <span class="meta-pill meta-pill-accent" id="active-resume-mode">Auto-detect</span>
+              </div>
+              <div class="active-resume-actions">
+                <button class="ghost-button" id="toggle-upload-panel" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                  </svg>
+                  <span>Edit / Re-upload</span>
+                </button>
+                <button class="secondary-button" id="print-report" type="button" disabled>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Export PDF</span>
+                </button>
+              </div>
+            </div>
 
-        <section class="section-block" id="resume">
-          <div class="section-title-row"><div><p class="eyebrow">START WITH YOUR EXPERIENCE</p><h2>Resume analysis</h2></div><span class="section-number">01</span></div>
-          <form id="analyzer-form" class="glass-card upload-card">
-            <div class="upload-intro"><div class="upload-icon">✦</div><div><h3>Bring your career story into focus</h3><p>Upload a resume or paste its text to see evidence-based insights across skills, fit, and next steps.</p></div></div>
-            <div class="upload-grid">
-              <label class="dropzone" id="dropzone">
-                <input id="resume-file" type="file" accept=".pdf,.docx" />
-                <span class="upload-symbol">↑</span><strong>Drop your resume here</strong><span>or <u>browse files</u> · PDF or DOCX · up to 5 MB</span><em id="file-name"></em>
+            <div id="upload-panel" class="surface-card upload-card">
+              <div class="upload-header">
+                <div>
+                  <span class="kicker">INPUT PIPELINE</span>
+                  <h1>Resume Analysis</h1>
+                  <p class="subcopy">Upload a PDF/DOCX or paste resume text to inspect ATS structure, Career DNA telemetry, and role alignment.</p>
+                </div>
+                <div class="sample-actions">
+                  <button class="ghost-button" id="load-sample-student" type="button">Load Student Sample</button>
+                  <button class="ghost-button" id="load-sample-experienced" type="button">Load Experienced Sample</button>
+                </div>
+              </div>
+
+              <form id="analyzer-form">
+                <div class="upload-grid">
+                  <label class="dropzone" id="dropzone">
+                    <input id="resume-file" type="file" accept=".pdf,.docx" />
+                    <span class="dropzone-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                      </svg>
+                    </span>
+                    <strong>Drop PDF or DOCX here</strong>
+                    <span>or <u>browse files</u> &middot; up to 5 MB</span>
+                    <em id="file-name"></em>
+                  </label>
+
+                  <div class="paste-area">
+                    <div class="field-header">
+                      <label for="resume-text">Or paste resume text</label>
+                      <span id="char-count" class="mono-meta">0 / 50,000</span>
+                    </div>
+                    <textarea id="resume-text" minlength="50" maxlength="50000" placeholder="Paste resume content with headings, skills, projects, education, and experience..."></textarea>
+                  </div>
+                </div>
+
+                <div class="analyze-row">
+                  <div class="analyze-controls">
+                    <label class="control-field" for="target-role">
+                      <span>Target role</span>
+                      <select id="target-role">
+                        <option value="">Select a role (optional)</option>
+                        <option>Software Developer</option>
+                        <option>Data Analyst</option>
+                        <option>Web Developer</option>
+                        <option>AI/ML Engineer</option>
+                        <option>Cybersecurity Analyst</option>
+                        <option>Cloud Engineer</option>
+                        <option>QA / Test Engineer</option>
+                        <option>Backend Engineer</option>
+                        <option>Systems / Embedded Engineer</option>
+                        <option>Network Engineer</option>
+                      </select>
+                    </label>
+
+                    <label class="control-field" for="scoring-mode">
+                      <span>Scoring mode</span>
+                      <select id="scoring-mode">
+                        <option value="auto">Auto-detect (default)</option>
+                        <option value="student">Student / Fresher</option>
+                        <option value="experienced">Experienced</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <button class="primary-button" id="analyze-submit" type="submit">
+                    <span>Run Analysis</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="privacy-note">Evidence indicators describe text found in your resume, not actual proficiency or hiring outcomes.</p>
+              </form>
+            </div>
+
+            <div id="insights-empty" class="surface-card empty-state">
+              <span class="empty-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </span>
+              <h3>Ready for telemetry</h3>
+              <p>Upload a resume, paste text, or load a sample profile above to inspect ATS checks, Career DNA radar, and placement readiness.</p>
+            </div>
+
+            <div id="insights-content" hidden>
+              <div class="kpi-strip">
+                <article class="surface-card kpi-card">
+                  <div class="kpi-copy">
+                    <span class="kicker">ATS CHECKLIST</span>
+                    <p id="kpi-ats-meta" class="kpi-meta">Structure &amp; formatting score</p>
+                  </div>
+                  <div id="kpi-ats-gauge" class="radial-gauge"></div>
+                </article>
+
+                <article class="surface-card kpi-card">
+                  <div class="kpi-copy">
+                    <span class="kicker">PLACEMENT READINESS</span>
+                    <p id="kpi-readiness-meta" class="kpi-meta">Composite evidence mean</p>
+                  </div>
+                  <div id="kpi-readiness-gauge" class="radial-gauge"></div>
+                </article>
+
+                <article class="surface-card kpi-card kpi-stat-card">
+                  <span class="kicker">DETECTED SKILLS</span>
+                  <div id="kpi-skills-count" class="kpi-big-num">0</div>
+                  <p id="kpi-skills-meta" class="kpi-meta">Catalogued technical &amp; soft skills</p>
+                </article>
+
+                <article class="surface-card kpi-card kpi-stat-card">
+                  <span class="kicker">TOP ROLE SIGNAL</span>
+                  <div id="kpi-role-value" class="kpi-role-name">—</div>
+                  <p id="kpi-role-meta" class="kpi-meta">Highest skill coverage match</p>
+                </article>
+              </div>
+
+              <div class="surface-card summary-strip">
+                <span class="summary-badge" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="kicker">RESUME SUMMARY</span>
+                  <p id="resume-summary"></p>
+                </div>
+              </div>
+
+              <div class="bento-grid">
+                <!-- Career DNA -->
+                <article class="surface-card panel-card span-6">
+                  <div class="panel-heading">
+                    <div>
+                      <span class="kicker">CAREER DNA</span>
+                      <h3>Evidence profile</h3>
+                    </div>
+                    <span class="panel-icon indigo-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                        <line x1="12" y1="22" x2="12" y2="12" />
+                        <polyline points="22 8.5 12 12 2 8.5" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p class="micro-copy" id="dna-note"></p>
+                  <div id="dna-radar" class="dna-radar"></div>
+                  <div id="dna-bars" class="metric-bars"></div>
+                  <div class="chip-list" id="skill-chips"></div>
+                  <div class="sub-block">
+                    <strong>Resume-supported strengths</strong>
+                    <ul id="strength-list"></ul>
+                  </div>
+                </article>
+
+                <!-- ATS Breakdown -->
+                <article class="surface-card panel-card span-6">
+                  <div class="panel-heading">
+                    <div>
+                      <span class="kicker">ATS BREAKDOWN</span>
+                      <h3>Structure &amp; checklist audit</h3>
+                    </div>
+                    <span class="score-pill" id="ats-score"></span>
+                  </div>
+                  <div id="ats-mode-badge" class="mode-badge" hidden></div>
+                  <p class="micro-copy" id="ats-disclaimer"></p>
+                  <div id="ats-bars" class="category-bars"></div>
+                  <details class="deductions">
+                    <summary>Inspect point deductions</summary>
+                    <ul id="ats-deductions"></ul>
+                  </details>
+                </article>
+
+                <!-- Placement Readiness -->
+                <article class="surface-card panel-card span-12">
+                  <div class="panel-heading">
+                    <div>
+                      <span class="kicker">PLACEMENT READINESS</span>
+                      <h3>Evidence-based snapshot</h3>
+                    </div>
+                    <span class="score-pill score-pill-emerald" id="readiness-score"></span>
+                  </div>
+                  <p class="micro-copy" id="readiness-formula"></p>
+                  <div id="readiness-bars" class="category-bars readiness-bars-grid"></div>
+                  <div class="readiness-columns">
+                    <div class="readiness-col">
+                      <strong>Strengths</strong>
+                      <ul id="readiness-strengths"></ul>
+                    </div>
+                    <div class="readiness-col">
+                      <strong>Weaknesses</strong>
+                      <ul id="readiness-weaknesses"></ul>
+                    </div>
+                    <div class="readiness-col">
+                      <strong>Priority improvements</strong>
+                      <ul id="readiness-priorities"></ul>
+                    </div>
+                  </div>
+                  <p class="micro-copy footer-disclaimer" id="readiness-disclaimer"></p>
+                </article>
+
+                <!-- Role Recommendations -->
+                <article class="surface-card panel-card span-6">
+                  <div class="panel-heading">
+                    <div>
+                      <span class="kicker">ROLE RECOMMENDATIONS</span>
+                      <h3>Paths worth exploring</h3>
+                    </div>
+                    <span class="panel-icon emerald-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div id="role-list" class="role-list"></div>
+                </article>
+
+                <!-- Skill Gaps -->
+                <article class="surface-card panel-card span-6">
+                  <div class="panel-heading">
+                    <div>
+                      <span class="kicker">SKILL GAPS</span>
+                      <h3>Evidence to build next</h3>
+                    </div>
+                    <span class="panel-icon amber-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div id="skill-gap-badge" class="mode-badge" hidden></div>
+                  <div id="skill-gap-list" class="role-list"></div>
+                </article>
+
+                <!-- Resume Feedback -->
+                <article class="surface-card panel-card span-12">
+                  <div class="panel-heading">
+                    <div>
+                      <span class="kicker">RESUME FEEDBACK</span>
+                      <h3>Automated check findings</h3>
+                    </div>
+                    <span class="panel-icon indigo-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div id="resume-improvements" class="role-list"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: JOB MATCH -->
+          <section class="view-pane" data-view="match" aria-label="Job Match Simulator" hidden>
+            <div class="view-header">
+              <div>
+                <span class="kicker">ROLE COMPARISON</span>
+                <h2>Job Match Simulator</h2>
+                <p class="subcopy">Compare your analyzed resume against any job description. Matching also syncs Target-role compatibility and Skill Gaps on Insights.</p>
+              </div>
+            </div>
+
+            <div class="feature-layout">
+              <form id="match-form" class="surface-card feature-card">
+                <label for="job-description">Job description text</label>
+                <textarea id="job-description" minlength="50" maxlength="20000" placeholder="Paste responsibilities, required skills, and qualifications from a job listing..."></textarea>
+                <p class="helper-text">Uses your active analyzed resume. Run an analysis in Insights first.</p>
+                <button class="primary-button" type="submit" id="match-button" disabled>
+                  <span>Compare with Role</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </form>
+
+              <div id="match-result" class="surface-card feature-result empty-feature">
+                <span class="panel-icon indigo-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </span>
+                <h3>Find your overlap</h3>
+                <p>Compare text to inspect matched skills, missing listed skills, keyword compatibility, and role-specific next steps.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: CAREER TOOLKIT -->
+          <section class="view-pane" data-view="toolkit" aria-label="Career Toolkit" hidden>
+            <div class="view-header">
+              <div>
+                <span class="kicker">ACTIONABLE PREP</span>
+                <h2>Career Toolkit</h2>
+                <p class="subcopy">Turn detected skill gaps and resume evidence into a 30/60/90-day plan, interview prep, and sharper bullet phrasing.</p>
+              </div>
+            </div>
+
+            <div class="toolkit-grid">
+              <article class="surface-card tool-card roadmap-card">
+                <div class="panel-heading">
+                  <div>
+                    <span class="kicker">SMART ROADMAP</span>
+                    <h3>30 &middot; 60 &middot; 90 day plan</h3>
+                  </div>
+                  <span class="panel-icon emerald-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="8" y1="6" x2="21" y2="6" />
+                      <line x1="8" y1="12" x2="21" y2="12" />
+                      <line x1="8" y1="18" x2="21" y2="18" />
+                      <line x1="3" y1="6" x2="3.01" y2="6" />
+                      <line x1="3" y1="12" x2="3.01" y2="12" />
+                      <line x1="3" y1="18" x2="3.01" y2="18" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="roadmap-content" class="tool-empty">Analyze a resume in Insights to generate a role-focused roadmap from detected skill gaps.</div>
+              </article>
+
+              <article class="surface-card tool-card interview-card">
+                <div class="panel-heading">
+                  <div>
+                    <span class="kicker">INTERVIEW PRACTICE</span>
+                    <h3>Grounded questions</h3>
+                  </div>
+                  <span class="panel-icon indigo-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="tool-description">Generate technical, project, scenario, and behavioral prompts grounded in your resume text.</p>
+                <button id="generate-interview" class="secondary-button" type="button" disabled>
+                  <span>Generate Practice Questions</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+                <div id="interview-content" class="interview-list"></div>
+              </article>
+
+              <article class="surface-card tool-card rewrite-card">
+                <div class="panel-heading">
+                  <div>
+                    <span class="kicker">BULLET REWRITER</span>
+                    <h3>Sharpen resume phrasing</h3>
+                  </div>
+                  <span class="panel-icon amber-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                  </span>
+                </div>
+                <form id="rewrite-form">
+                  <label for="bullet-input">Existing resume bullet</label>
+                  <textarea id="bullet-input" minlength="10" maxlength="1000" placeholder="Example: Built an internal analytics dashboard using Python, Flask, and SQL."></textarea>
+                  <button class="secondary-button" type="submit">
+                    <span>Show Grounded Rewrites</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </button>
+                </form>
+                <div id="rewrite-result" class="rewrite-results"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- VIEW 4: COMPARE VERSIONS -->
+          <section class="view-pane" data-view="compare" aria-label="Compare Resume Versions" hidden>
+            <div class="view-header">
+              <div>
+                <span class="kicker">VERSION DIFF</span>
+                <h2>Compare Resume Versions</h2>
+                <p class="subcopy">Upload two PDF or DOCX revisions to inspect ATS score delta, added/removed skills, and line-level content diffs.</p>
+              </div>
+            </div>
+
+            <form id="compare-form" class="surface-card compare-card">
+              <label class="version-upload">
+                <span class="version-badge">A</span>
+                <span class="version-copy">
+                  <strong>Earlier version</strong>
+                  <small>Baseline PDF or DOCX</small>
+                </span>
+                <input id="first-version" type="file" accept=".pdf,.docx" required />
+                <span class="file-pick" id="first-name">Choose file</span>
               </label>
-              <div class="paste-area"><label for="resume-text">Or paste resume text</label><textarea id="resume-text" minlength="50" maxlength="50000" placeholder="Paste your resume content here. Include headings, skills, projects, and experience for a more complete analysis."></textarea><div class="input-footnote"><span>At least 50 characters</span><span id="char-count">0 / 50,000</span></div></div>
+
+              <span class="compare-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              </span>
+
+              <label class="version-upload">
+                <span class="version-badge version-badge-b">B</span>
+                <span class="version-copy">
+                  <strong>Updated version</strong>
+                  <small>Newer PDF or DOCX</small>
+                </span>
+                <input id="second-version" type="file" accept=".pdf,.docx" required />
+                <span class="file-pick" id="second-name">Choose file</span>
+              </label>
+
+              <button class="primary-button" id="compare-button" type="submit">
+                <span>Compare Versions</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </form>
+
+            <div id="compare-result" class="surface-card compare-result" hidden></div>
+          </section>
+
+          <!-- VIEW 5: SETTINGS -->
+          <section class="view-pane" data-view="settings" aria-label="Workspace Settings" hidden>
+            <div class="view-header">
+              <div>
+                <span class="kicker">PREFERENCES</span>
+                <h2>Workspace Settings</h2>
+                <p class="subcopy">Appearance, keyboard navigation shortcuts, and local privacy guarantees.</p>
+              </div>
             </div>
-            <div class="analyze-row"><label class="role-picker" for="target-role"><span>Target role</span><select id="target-role"><option value="">Select a role (optional)</option><option>Software Developer</option><option>Data Analyst</option><option>Web Developer</option><option>AI/ML Engineer</option><option>Cybersecurity Analyst</option><option>Cloud Engineer</option></select></label><button class="primary-button" type="submit"><span>Analyze my resume</span><span aria-hidden="true">→</span></button></div>
-            <p class="privacy-note">Your resume is processed for this analysis and is not stored by the demo. Scores describe text evidence, not actual proficiency or hiring outcomes.</p>
-          </form>
-        </section>
 
-        <section class="section-block" id="insights">
-          <div class="section-title-row"><div><p class="eyebrow">YOUR CAREER SNAPSHOT</p><h2>Career intelligence</h2><p class="section-description">A structured view of the evidence found in your resume.</p></div><div class="insight-actions"><span class="evidence-badge">Evidence indicators · not proficiency scores</span><button id="print-report" class="secondary-button" disabled>⇩ Export PDF</button></div></div>
-          <div id="insights-empty" class="glass-card empty-state"><span class="empty-art">✧</span><h3>Your insights will take shape here</h3><p>Analyze a resume to see detected skills, career evidence, ATS categories, and placement-readiness indicators.</p><a class="text-link" href="#resume">Analyze a resume <span>→</span></a></div>
-          <div id="insights-content" hidden>
-            <div class="summary-card glass-card"><div class="summary-orb">✦</div><div><span class="card-kicker">RESUME SUMMARY</span><p id="resume-summary"></p></div></div>
-            <div class="insight-grid">
-              <article class="glass-card panel-card"><div class="panel-heading"><div><span class="card-kicker">CAREER DNA</span><h3>Your evidence profile</h3></div><span class="panel-icon violet-icon">◈</span></div><p class="micro-copy" id="dna-note"></p><div id="dna-bars" class="metric-bars"></div><div class="chip-list" id="skill-chips"></div><div class="strengths-block"><strong>Resume-supported strengths</strong><ul id="strength-list"></ul></div></article>
-              <article class="glass-card panel-card"><div class="panel-heading"><div><span class="card-kicker">ATS BREAKDOWN</span><h3>Resume structure check</h3></div><span class="score-ring" id="ats-score"></span></div><p class="micro-copy" id="ats-disclaimer"></p><div id="ats-bars" class="category-bars"></div><details class="deductions"><summary>See improvement opportunities</summary><ul id="ats-deductions"></ul></details></article>
-              <article class="glass-card panel-card"><div class="panel-heading"><div><span class="card-kicker">PLACEMENT READINESS</span><h3>Evidence-based snapshot</h3></div><span class="score-ring readiness-ring" id="readiness-score"></span></div><p class="micro-copy" id="readiness-formula"></p><div id="readiness-bars" class="category-bars"></div><div class="readiness-columns"><div><strong>Strengths</strong><ul id="readiness-strengths"></ul></div><div><strong>Weaknesses</strong><ul id="readiness-weaknesses"></ul></div><div><strong>Priority improvements</strong><ul id="readiness-priorities"></ul></div></div><p class="micro-copy" id="readiness-disclaimer"></p></article>
-              <article class="glass-card panel-card"><div class="panel-heading"><div><span class="card-kicker">ROLE RECOMMENDATIONS</span><h3>Paths worth exploring</h3></div><span class="panel-icon blue-icon">⌁</span></div><div id="role-list" class="role-list"></div></article>
-              <article class="glass-card panel-card"><div class="panel-heading"><div><span class="card-kicker">SKILL GAPS</span><h3>Evidence to build next</h3></div><span class="panel-icon cyan-icon">⌁</span></div><div id="skill-gap-list" class="role-list"></div></article>
-              <article class="glass-card panel-card"><div class="panel-heading"><div><span class="card-kicker">RESUME FEEDBACK</span><h3>Ways to make your evidence clearer</h3></div><span class="panel-icon violet-icon">✎</span></div><div id="resume-improvements" class="role-list"></div></article>
+            <div class="settings-grid">
+              <div class="surface-card settings-card">
+                <div class="settings-row">
+                  <span class="panel-icon indigo-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="5" />
+                      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                  </span>
+                  <div class="settings-copy">
+                    <h3>Theme appearance</h3>
+                    <p>Switch between Obsidian Dark (default) and Crisp Light high-contrast mode. Stored locally in your browser.</p>
+                  </div>
+                  <button class="secondary-button" id="settings-theme" type="button">Toggle Theme</button>
+                </div>
+
+                <div class="settings-divider"></div>
+
+                <div class="settings-row">
+                  <span class="panel-icon emerald-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div class="settings-copy">
+                    <h3>Local data handling</h3>
+                    <p>Analysis executes deterministically in rule-based mode. Uploaded PDFs/DOCX files and pasted text are never saved to disk or external databases.</p>
+                  </div>
+                  <span class="status-pill">Stateless</span>
+                </div>
+              </div>
+
+              <div class="surface-card shortcuts-card">
+                <div class="panel-heading">
+                  <div>
+                    <span class="kicker">NAVIGATION</span>
+                    <h3>Keyboard shortcuts</h3>
+                  </div>
+                </div>
+                <p class="micro-copy">Press number keys anywhere outside text inputs to jump between views instantly.</p>
+                <div class="shortcut-list">
+                  <div class="shortcut-item"><span>Insights &amp; Telemetry</span><kbd class="nav-kbd">1</kbd></div>
+                  <div class="shortcut-item"><span>Job Match Simulator</span><kbd class="nav-kbd">2</kbd></div>
+                  <div class="shortcut-item"><span>Career Toolkit</span><kbd class="nav-kbd">3</kbd></div>
+                  <div class="shortcut-item"><span>Compare Diff</span><kbd class="nav-kbd">4</kbd></div>
+                  <div class="shortcut-item"><span>Workspace Settings</span><kbd class="nav-kbd">5</kbd></div>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
-
-        <section class="section-block" id="match">
-          <div class="section-title-row"><div><p class="eyebrow">A MORE SPECIFIC COMPARISON</p><h2>Job match simulator</h2><p class="section-description">Compare resume text with a role description. The score formula is shown with the result.</p></div><span class="section-number">02</span></div>
-          <div class="feature-layout">
-            <form id="match-form" class="glass-card feature-card"><label for="job-description">Paste a job description</label><textarea id="job-description" minlength="50" maxlength="20000" placeholder="Paste the responsibilities, qualifications, and skills from a job listing..."></textarea><p class="helper-text">Your analyzed resume is used. Analyze it above first.</p><button class="primary-button" type="submit" id="match-button" disabled><span>Compare with this role</span><span>→</span></button></form>
-            <div id="match-result" class="glass-card feature-result empty-feature"><span class="panel-icon violet-icon">⌕</span><h3>Find your overlap</h3><p>Your match will show detected skills, related experience, keyword overlap, and role-specific next steps.</p></div>
-          </div>
-        </section>
-
-        <section class="section-block" id="toolkit">
-          <div class="section-title-row"><div><p class="eyebrow">PRACTICAL NEXT STEPS</p><h2>Your career toolkit</h2><p class="section-description">Build on resume-supported evidence with focused practice and preparation.</p></div><span class="section-number">03</span></div>
-          <div class="toolkit-grid">
-            <article class="glass-card tool-card roadmap-card"><div class="panel-heading"><div><span class="card-kicker">SMART ROADMAP</span><h3>30 · 60 · 90 day plan</h3></div><span class="panel-icon cyan-icon">⌁</span></div><div id="roadmap-content" class="tool-empty">Analyze a resume to create a role-focused roadmap from detected skill gaps.</div></article>
-            <article class="glass-card tool-card interview-card"><div class="panel-heading"><div><span class="card-kicker">INTERVIEW PRACTICE</span><h3>Questions grounded in your resume</h3></div><span class="panel-icon blue-icon">✳</span></div><p class="tool-description">Practice technical, project, scenario, and HR questions based on the experience you provided.</p><button id="generate-interview" class="secondary-button" disabled>Generate practice questions <span>→</span></button><div id="interview-content" class="interview-list"></div></article>
-            <article class="glass-card tool-card rewrite-card"><div class="panel-heading"><div><span class="card-kicker">BULLET REWRITER</span><h3>Make a resume bullet clearer</h3></div><span class="panel-icon violet-icon">✎</span></div><form id="rewrite-form"><label for="bullet-input">Paste one existing bullet</label><textarea id="bullet-input" minlength="10" maxlength="1000" placeholder="Use only a claim you can support. Example: Built a dashboard using Python and SQL."></textarea><button class="secondary-button" type="submit">Show grounded rewrite <span>→</span></button></form><div id="rewrite-result" class="rewrite-results"></div></article>
-          </div>
-        </section>
-
-        <section class="section-block" id="compare">
-          <div class="section-title-row"><div><p class="eyebrow">TRACK YOUR PROGRESS</p><h2>Compare resume versions</h2><p class="section-description">Compare two PDF/DOCX resumes using the same transparent checks.</p></div><span class="section-number">04</span></div>
-          <form id="compare-form" class="glass-card compare-card">
-            <label class="version-upload"><span class="version-number">A</span><span class="version-copy"><strong>Earlier resume</strong><small>Select the first version to compare</small></span><input id="first-version" type="file" accept=".pdf,.docx" required /><span class="file-pick" id="first-name">Choose file</span></label>
-            <span class="compare-arrow">⇄</span>
-            <label class="version-upload"><span class="version-number version-b">B</span><span class="version-copy"><strong>Updated resume</strong><small>Select the newer version</small></span><input id="second-version" type="file" accept=".pdf,.docx" required /><span class="file-pick" id="second-name">Choose file</span></label>
-            <button class="primary-button" id="compare-button" type="submit"><span>Compare versions</span><span>→</span></button>
-          </form>
-          <div id="compare-result" class="glass-card compare-result" hidden></div>
-        </section>
-
-        <section class="section-block settings-section" id="settings">
-          <div class="section-title-row"><div><p class="eyebrow">YOUR PREFERENCES</p><h2>Workspace settings</h2><p class="section-description">The selected role and appearance are applied locally to this browser session.</p></div><span class="section-number">05</span></div>
-          <div class="glass-card settings-card"><div><span class="panel-icon violet-icon">⚙</span></div><div class="settings-copy"><h3>Appearance</h3><p>Switch between the dark glass interface and a light, high-contrast theme.</p></div><button class="secondary-button" id="settings-theme" type="button">Switch theme</button><div class="settings-divider"></div><div><span class="panel-icon cyan-icon">◉</span></div><div class="settings-copy"><h3>Data handling</h3><p>Analysis runs locally in rule-based mode. Resume uploads are not persisted by this demo.</p></div><span class="status-pill">No account data stored</span></div>
-        </section>
-
-        <footer class="footer"><a class="footer-brand" href="#dashboard">Elevix</a><span>Career insights from resume evidence, not guarantees.</span><a href="#resume">Back to top ↑</a></footer>
-      </main>
+          </section>
+        </main>
+      </div>
     </div>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/app.js"></script>
   </body>
