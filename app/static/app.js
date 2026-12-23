@@ -121,9 +121,9 @@ const scoreText = (value) => (value === null || value === undefined ? "N/A" : `$
 
 function scoreAccent(score) {
   const val = clampScore(score);
-  if (val >= 80) return "#10b981"; // emerald
-  if (val >= 55) return "#f59e0b"; // amber
-  return "#f43f5e"; // rose
+  if (val >= 80) return "var(--chart-good)";
+  if (val >= 55) return "var(--chart-warn)";
+  return "var(--chart-low)";
 }
 
 function barFillClass(percent) {
@@ -323,8 +323,8 @@ function renderRadialGauge(score, accentColor, label = "Score") {
   const dashOffset = circumference * (1 - pct / 100);
 
   return `<svg class="radial-gauge" viewBox="0 0 84 84" width="72" height="72" role="img" aria-label="${escapeHtml(label)}: ${pct}%">
-    <circle cx="42" cy="42" r="${radius}" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="7"></circle>
-    <circle cx="42" cy="42" r="${radius}" fill="none" stroke="${escapeHtml(color)}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}" transform="rotate(-90 42 42)"></circle>
+    <circle cx="42" cy="42" r="${radius}" fill="none" style="stroke:var(--border-strong, currentColor)" stroke-opacity="0.35" stroke-width="7"></circle>
+    <circle cx="42" cy="42" r="${radius}" fill="none" style="stroke:${escapeHtml(color)}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}" transform="rotate(-90 42 42)"></circle>
     <text x="42" y="42" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-size="16" font-weight="700" style="font-variant-numeric:tabular-nums">${pct}%</text>
   </svg>`;
 }
@@ -376,12 +376,12 @@ function renderRadarChart(indicators) {
       const p = pointAt(i, maxR * lvl);
       return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
     }).join(" ");
-    return `<polygon points="${pts}" fill="none" stroke="currentColor" stroke-opacity="${lvl === 1 ? "0.18" : "0.1"}" stroke-width="1"></polygon>`;
+    return `<polygon points="${pts}" fill="none" style="stroke:var(--border-strong, currentColor)" stroke-opacity="${lvl === 1 ? "0.7" : "0.4"}" stroke-width="1"></polygon>`;
   }).join("");
 
   const axisLines = items.map((_, i) => {
     const p = pointAt(i, maxR);
-    return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"></line>`;
+    return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" style="stroke:var(--border-strong, currentColor)" stroke-opacity="0.45" stroke-width="1"></line>`;
   }).join("");
 
   const dataCoords = items.map((item, i) => {
@@ -393,7 +393,7 @@ function renderRadarChart(indicators) {
 
   const vertexDots = dataCoords.map((p, i) => {
     const score = clampScore(items[i].score);
-    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#10b981" stroke="#6366f1" stroke-width="1.5"><title>${escapeHtml(items[i].name)}: ${score}%</title></circle>`;
+    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" style="fill:var(--chart-primary);stroke:var(--chart-secondary)" stroke-width="1.5"><title>${escapeHtml(items[i].name)}: ${score}%</title></circle>`;
   }).join("");
 
   const labels = items.map((item, i) => {
@@ -404,19 +404,19 @@ function renderRadarChart(indicators) {
     if (cos > 0.25) anchor = "start";
     else if (cos < -0.25) anchor = "end";
     const dy = sin > 0.5 ? "0.8em" : sin < -0.5 ? "-0.2em" : "0.35em";
-    return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" dy="${dy}" text-anchor="${anchor}" fill="currentColor" fill-opacity="0.72" font-size="9.5" font-weight="600">${escapeHtml(compactRadarLabel(item.name))}</text>`;
+    return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" dy="${dy}" text-anchor="${anchor}" style="fill:var(--muted, currentColor)" font-size="9.5" font-weight="600">${escapeHtml(compactRadarLabel(item.name))}</text>`;
   }).join("");
 
   return `<svg class="dna-radar" viewBox="0 0 260 220" width="100%" height="220" role="img" aria-label="Career DNA 6-axis radar chart">
     <defs>
       <linearGradient id="dna-radar-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#6366f1" stop-opacity="0.34"></stop>
-        <stop offset="100%" stop-color="#10b981" stop-opacity="0.24"></stop>
+        <stop offset="0%" style="stop-color:var(--chart-primary)" stop-opacity="0.32"></stop>
+        <stop offset="100%" style="stop-color:var(--chart-secondary)" stop-opacity="0.16"></stop>
       </linearGradient>
     </defs>
     ${gridPolygons}
     ${axisLines}
-    <polygon points="${dataPointsStr}" fill="url(#dna-radar-fill)" stroke="#6366f1" stroke-width="2" stroke-linejoin="round"></polygon>
+    <polygon points="${dataPointsStr}" fill="url(#dna-radar-fill)" style="stroke:var(--chart-primary)" stroke-width="2" stroke-linejoin="round"></polygon>
     ${vertexDots}
     ${labels}
   </svg>`;
@@ -1164,10 +1164,10 @@ exportButton?.addEventListener("click", async () => {
 });
 
 // ---------------------------------------------------------------------------
-// Theme Toggle (Obsidian Dark default + Crisp Light) & Mobile Sidebar
+// Theme Toggle (Light Cream Glass default + Black Glass Dark) & Mobile Sidebar
 // ---------------------------------------------------------------------------
 function setTheme(theme) {
-  const normalized = theme === "light" ? "light" : "dark";
+  const normalized = theme === "dark" ? "dark" : "light";
   document.body.dataset.theme = normalized;
   const light = normalized === "light";
   if (themeButton) {
@@ -1182,14 +1182,14 @@ function setTheme(theme) {
   }
 }
 
-setTheme(localStorage.getItem("elevix-theme") || "dark");
+setTheme(localStorage.getItem("elevix-theme") || "light");
 
 themeButton?.addEventListener("click", () => {
-  setTheme(document.body.dataset.theme === "light" ? "dark" : "light");
+  setTheme(document.body.dataset.theme === "dark" ? "light" : "dark");
 });
 
 $("#settings-theme")?.addEventListener("click", () => {
-  setTheme(document.body.dataset.theme === "light" ? "dark" : "light");
+  setTheme(document.body.dataset.theme === "dark" ? "light" : "dark");
 });
 
 menuToggle?.addEventListener("click", () => {
